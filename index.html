@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year, Akriti</title>
+<meta name="claude:search" content="A New Year greeting card for Akriti. Tap Next to open an envelope, read a friendly message and watch fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;--sky:#ffe3ee;--deep:#ffb0cd;--gold:#b81458;--pink:#ff6fa3;--paper:#fff8fb;--ink:#5a1238;--text:#5a1238;--btn:#fff;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--sky:#3d0f27;--deep:#7a1f4d;--gold:#ffa9c9;--text:#fff0f6;--btn:#3d0f27}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:linear-gradient(var(--sky),var(--deep));color:var(--text);font:400 1.05rem/1.65 Nunito,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.5rem}
+h1{font:600 clamp(2.6rem,13vw,4.5rem)/1.1 Fraunces,serif}
+h1 span{display:block;color:var(--gold)}
+button{font:700 1.1rem Nunito,sans-serif;background:var(--gold);color:var(--btn);border:0;border-radius:99px;padding:.9rem 2.6rem;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+[hidden]{display:none!important}
+.env{position:relative;width:min(280px,80vw);height:180px;background:var(--pink);border-radius:8px;perspective:600px;animation:in .6s both}
+.flap{position:absolute;inset:0 0 45% 0;background:#e85c8e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;animation:flap 1s .7s forwards}
+@keyframes flap{to{transform:rotateX(180deg)}}
+@keyframes in{from{opacity:0;transform:scale(.6)}}
+.letter{background:var(--paper);color:var(--ink);border-radius:14px;padding:1.6rem;max-width:26rem;text-align:left;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.7) rotate(-6deg)}}
+.letter h2{font:600 1.7rem/1.2 Fraunces,serif;margin-bottom:.6rem}
+.letter p{margin-top:.7rem;opacity:0;animation:show .8s forwards}
+@keyframes show{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+i{position:fixed;bottom:-90px;width:34px;height:44px;border-radius:40% 40% 30% 30%;background:radial-gradient(#fff3c4,#ff9a4d);box-shadow:0 0 24px #ffb45a;opacity:.75;pointer-events:none;animation:up linear infinite}
+@keyframes up{50%{translate:30px -60vh}to{translate:-10px -125vh}}
+.moon{position:fixed;top:24px;right:24px;width:60px;height:60px;border-radius:50%;box-shadow:-14px 10px 0 0 #ffe9ad;rotate:-10deg}
+h1{animation:in 1s both;text-shadow:0 0 30px #ff7aa899}
+h1 span{font-size:1.35em;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 36px var(--gold),0 0 12px var(--pink)}}
+.env{cursor:pointer;border:0;padding:0;border-radius:8px}
+.flap{animation:none}.open .flap{animation:flap .8s forwards}
+.seal{position:absolute;left:50%;top:55%;translate:-50% -50%;font-size:2.6rem;animation:beat 1s infinite alternate}
+@keyframes beat{to{scale:1.25}}
+.open .seal{display:none}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;width:min(22rem,100%)}
+.wishes button{padding:0;height:7.5rem;border-radius:14px;font-size:2rem;animation:in .6s both}
+.wishes button.f{background:var(--paper);font-size:.95rem;animation:flip .6s}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.wishes button.f{color:var(--ink)}
+.buddy{width:120px;flex:none;animation:hop 1.2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-14px) rotate(5deg)}}
+.env .buddy{position:absolute;left:calc(50% - 60px);top:-115px;opacity:0}
+.env.open .buddy{opacity:1;transition:opacity .4s .7s}
+.env.open{margin-top:115px}
+html,body{height:auto;min-height:100%}
+body{min-height:100vh;overflow-x:hidden}
+main{min-height:100vh;padding:4.5rem 1rem 5rem;gap:1.2rem}
+h1{font-size:clamp(3.4rem,17vw,6rem)}
+.buddy{width:min(200px,52vw)}
+.env{width:min(360px,90vw);height:230px}
+.env .buddy{width:130px;left:calc(50% - 65px)}
+.letter{width:100%;max-width:32rem;min-height:68vh;display:flex;flex-direction:column;justify-content:space-evenly;text-align:center;font-size:1.3rem;border:4px double var(--pink)}
+.letter h2{font-size:2.6rem}
+#next,#open,#more{font-size:1.3rem;width:min(20rem,90%)}
+.wishes button{height:11rem}
+u{position:fixed;bottom:-3rem;text-decoration:none;pointer-events:none;animation:up linear infinite;opacity:.85}
+.bunting{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-around;font-size:1.7rem;pointer-events:none}
+.bunting span{animation:hop 1.6s ease-in-out infinite alternate}
+#thanks p{opacity:1}
+#thanks{min-height:0;gap:1rem}
+#close{align-self:center}
+#letter{font-size:1.1rem;text-align:left}
+#letter p{opacity:1;animation:none}
+.wishes{grid-template-columns:1fr}
+.wishes button{height:auto;min-height:6rem;padding:1rem;border-radius:18px}
+.wishes button.f{font-size:1.1rem;line-height:1.5}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="bunting" aria-hidden="true"><span>🎀</span><span>🌸</span><span>🎈</span><span>💖</span><span>🎈</span><span>🌸</span><span>🎀</span></div>
+<main>
+<svg class="buddy" id="hi" viewBox="0 0 100 110" aria-label="Cute bunny"><g fill="#fff" stroke="#8a2a58" stroke-width="2.5"><ellipse cx="35" cy="28" rx="11" ry="26"/><ellipse cx="65" cy="28" rx="11" ry="26"/><circle cx="50" cy="70" r="35"/></g><g fill="#ff9fc2"><ellipse cx="35" cy="27" rx="4" ry="16"/><ellipse cx="65" cy="27" rx="4" ry="16"/><circle cx="29" cy="79" r="7"/><circle cx="71" cy="79" r="7"/></g><g fill="#5a1238"><circle cx="38" cy="67" r="4.5"/><circle cx="62" cy="67" r="4.5"/></g><path d="M43 79q4 6 7 0q3 6 7 0" fill="none" stroke="#5a1238" stroke-width="2.5" stroke-linecap="round"/></svg>
+<section id="a"><h1>Happy New Year <span>Akriti</span></h1></section>
+<button id="next">Next</button>
+<p id="tip" hidden>You’ve got a letter.</p>
+<button class="env" id="env" aria-label="Open letter" hidden><span class="flap"></span><span class="seal">💖</span></button>
+<button id="open" hidden>Open the envelope</button>
+<article class="letter" id="letter" hidden>
+<h2>Dear Akriti, 💗</h2>
+<p>You know, it's funny how two people who met online can end up sharing so many little moments, conversations and random stories.</p>
+<p>I don't think I'll ever get used to how you can explain even the smallest incident with an entire backstory, a cast of characters and probably a few unexpected plot twists. 😭 And let's not forget your legendary argument skills. I swear, arguing with you is a competition I've already accepted defeat in. 💀</p>
+<p>But jokes aside, I'm genuinely glad we got to know each other. I like that we can talk about random things, share what's happening in our lives, laugh at the most unexpected stuff and sometimes have conversations that are a little more meaningful than either of us expected.</p>
+<p>I hope 2027 gives you more reasons to smile, more freedom to chase the things you want, and the courage and opportunities to make the life you dream of a reality.</p>
+<p>And I hope we get to create many more memories, have countless more conversations and collect a whole lot of stories that we'll probably laugh about later.</p>
+<p>Here's to another year of our little chaos.</p>
+<p><strong>Happy New Year, Akriti! ❤️</strong></p>
+<p>And please, don't become any better at arguments this year. I still need a fighting chance. 😭💗</p>
+</article>
+<button id="more" hidden>Three little wishes, just for you 💌</button>
+<div class="wishes" id="w" hidden><button>🎁</button><button style="animation-delay:.2s">🎁</button><button style="animation-delay:.4s">🎁</button></div>
+<p id="end" hidden>Tap a gift, then tap the sky for fireworks ✨</p>
+<article class="letter" id="thanks" hidden><h2>Thank you, Akriti 💖</h2><p>Thanks for being in my life. I’m very happy to have you.</p><p>Stay happy and keep smiling. 🌸</p><button id="close">Close</button></article>
+</main>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),x=c.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let bits=[],running=false;
+function size(){c.width=innerWidth;c.height=innerHeight}
+size();addEventListener('resize',size);
+function burst(X,Y){
+  if(calm)return;
+  const px=X??c.width*(.15+Math.random()*.7),py=Y??c.height*(.1+Math.random()*.4),h=Math.random()*360;
+  for(let i=0;i<60;i++){const a=Math.random()*6.283,s=1+Math.random()*4;bits.push({x:px,y:py,dx:Math.cos(a)*s,dy:Math.sin(a)*s,l:1,h})}
+  if(!running){running=true;draw()}
+}
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(b=>b.l>0);
+  for(const b of bits){b.x+=b.dx;b.y+=b.dy;b.dy+=.04;b.l-=.012;x.globalAlpha=Math.max(b.l,0);x.fillStyle=`hsl(${310+b.h%55} 100% 55%)`;x.fillRect(b.x,b.y,3,3)}
+  if(bits.length)requestAnimationFrame(draw);else running=false;
+}
+const show=(...ids)=>ids.forEach(i=>$(i).hidden=false),hide=(...ids)=>ids.forEach(i=>$(i).hidden=true);
+function party(n){const t=setInterval(()=>{burst();if(--n<1)clearInterval(t)},450)}
+$('next').onclick=()=>{hide('a','next');show('tip','env','open');const b=$('hi').cloneNode(true);b.removeAttribute('id');$('env').appendChild(b);$('hi').style.display='none'};
+$('open').onclick=()=>$('env').click();
+$('env').onclick=()=>{if($('env').classList.contains('open'))return;$('env').classList.add('open');hide('open');setTimeout(()=>{hide('tip','env');show('letter');party(8);setTimeout(()=>show('more'),5000)},2500)};
+$('more').onclick=()=>{hide('letter','more');show('w','end')};
+const wish=["May you find happiness in the little things, laugh until your stomach hurts, and have more good days than you can count. 💗","May 2027 bring you closer to the life you want, give you new opportunities, and let you make more decisions for yourself. 🌷","May our random conversations, silly arguments, endless stories and little moments continue throughout 2027. Here's to making more memories together! 🫶"];
+[...$('w').children].forEach((g,i)=>g.onclick=()=>{g.textContent=wish[i];g.className='f';party(3)});
+addEventListener('pointerdown',e=>{if(!e.target.closest('button'))burst(e.clientX,e.clientY)});
+for(let i=0;i<9&&!calm;i++){const l=document.createElement('i');l.style.cssText=`left:${i*11+2}%;scale:${.5+Math.random()*.6};animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;document.body.prepend(l)}
+for(let i=0;i<60;i++){const d=document.createElement('b');d.style.cssText=`position:fixed;left:${Math.random()*100}%;top:${Math.random()*100}%;width:2px;height:2px;background:#fff;border-radius:2px;pointer-events:none;animation:show ${1+Math.random()*2}s ${Math.random()*2}s infinite alternate both;opacity:0`;document.body.prepend(d)}
+const bitsy=['💖','🌸','✨','🎈','💕','🎀'];
+for(let i=0;i<30&&!calm;i++){const u=document.createElement('u');u.textContent=bitsy[i%6];u.style.cssText=`left:${Math.random()*95}%;font-size:${1+Math.random()*1.6}rem;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*15}s`;document.body.prepend(u)}
+const seen=new Set();
+$('w').addEventListener('click',e=>{const g=e.target.closest('button');if(!g)return;seen.add(g);if(seen.size===3&&$('thanks').hidden)setTimeout(()=>{hide('end');show('thanks');party(8)},600)});
+$('close').onclick=()=>{window.close();setTimeout(()=>{$('close').textContent='Tap ✕ or Back to return 💖'},300)};
+burst();setTimeout(burst,700);
+</script>
+</body>
+</html>
