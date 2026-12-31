@@ -87,17 +87,19 @@ u{position:fixed;bottom:-3rem;text-decoration:none;pointer-events:none;animation
 <p id="tip" hidden>You’ve got a letter.</p>
 <button class="env" id="env" aria-label="Open letter" hidden><span class="flap"></span><span class="seal">💖</span></button>
 <button id="open" hidden>Open the envelope</button>
+
 <article class="letter" id="letter" hidden>
 <h2>Dear Akriti, 💗</h2>
-<p>You know, it's funny how two people who met online can end up sharing so many little moments, conversations and random stories.</p>
+<p>You know, it's funny how two people who met online can end up sharing so many little moments, conversations and random stories. 😺</p>
 <p>I don't think I'll ever get used to how you can explain even the smallest incident with an entire backstory, a cast of characters and probably a few unexpected plot twists. 😭 And let's not forget your legendary argument skills. I swear, arguing with you is a competition I've already accepted defeat in. 💀</p>
-<p>But jokes aside, I'm genuinely glad we got to know each other. I like that we can talk about random things, share what's happening in our lives, laugh at the most unexpected stuff and sometimes have conversations that are a little more meaningful than either of us expected.</p>
-<p>I hope 2027 gives you more reasons to smile, more freedom to chase the things you want, and the courage and opportunities to make the life you dream of a reality.</p>
-<p>And I hope we get to create many more memories, have countless more conversations and collect a whole lot of stories that we'll probably laugh about later.</p>
-<p>Here's to another year of our little chaos.</p>
+<p>But jokes aside, I'm genuinely glad we got to know each other. I like that we can talk about random things, share what's happening in our lives, laugh at the most unexpected stuff aur kabhi kabhi aisi baatein bhi kar lete hain jo shayad hum normally kisi aur se na karein. It's nice knowing that our conversations can go from the most random bakchodi to something meaningful without it feeling weird. ❤️</p>
+<p>I hope 2027 gives you more reasons to smile, more freedom to chase the things you want, and the courage and opportunities to make the life you dream of a reality. I hope iss saal tumhe aise bahut saare moments mile jahan tum bas khush reh sako, apni life enjoy kar sako. 🤗</p>
+<p>And I hope you always have people around you with whom you can be completely yourself, bina kuch chhupane ki zarurat ke. Kabhi kabhi bas kisi ko apni baatein sunana bhi achha lagta hai, and I hope you always have that space. 😺✌🏻 And whenever you feel like sharing something, you know I'm always happy to hear you out. 🤗</p>
+<p>Here's to another year of our little chaos. 🫶</p>
 <p><strong>Happy New Year, Akriti! ❤️</strong></p>
 <p>And please, don't become any better at arguments this year. I still need a fighting chance. 😭💗</p>
 </article>
+
 <button id="more" hidden>Three little wishes, just for you 💌</button>
 <div class="wishes" id="w" hidden><button>🎁</button><button style="animation-delay:.2s">🎁</button><button style="animation-delay:.4s">🎁</button></div>
 <p id="end" hidden>Tap a gift, then tap the sky for fireworks ✨</p>
@@ -127,7 +129,11 @@ $('next').onclick=()=>{hide('a','next');show('tip','env','open');const b=$('hi')
 $('open').onclick=()=>$('env').click();
 $('env').onclick=()=>{if($('env').classList.contains('open'))return;$('env').classList.add('open');hide('open');setTimeout(()=>{hide('tip','env');show('letter');party(8);setTimeout(()=>show('more'),5000)},2500)};
 $('more').onclick=()=>{hide('letter','more');show('w','end')};
-const wish=["May you find happiness in the little things, laugh until your stomach hurts, and have more good days than you can count. 💗","May 2027 bring you closer to the life you want, give you new opportunities, and let you make more decisions for yourself. 🌷","May our random conversations, silly arguments, endless stories and little moments continue throughout 2027. Here's to making more memories together! 🫶"];
+const wish=[
+"May you find happiness in the little things, laugh until your stomach hurts, and have more good days than you can count. 💗",
+"May 2027 bring you closer to the life you want, give you new opportunities, and let you make more decisions for yourself. 🌷",
+"May our random conversations, silly arguments, endless stories and little moments continue throughout 2027. Here's to making more memories together! 🫶"
+];
 [...$('w').children].forEach((g,i)=>g.onclick=()=>{g.textContent=wish[i];g.className='f';party(3)});
 addEventListener('pointerdown',e=>{if(!e.target.closest('button'))burst(e.clientX,e.clientY)});
 for(let i=0;i<9&&!calm;i++){const l=document.createElement('i');l.style.cssText=`left:${i*11+2}%;scale:${.5+Math.random()*.6};animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*12}s`;document.body.prepend(l)}
